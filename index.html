@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mustafa Kemal Atatürk</title>
+<style>
+:root { --bg: #ffffff; --text: #1a1a1a; --accent: #c8102e; }
+[data-theme="dark"] { --bg: #121212; --text: #e0e0e0; --accent: #ff4d4d; }
+body { font-family: "Helvetica Neue", sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; margin: 0; transition: background 0.3s, color 0.3s; }
+header { padding: 2rem; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #333; }
+.hero { text-align: center; padding: 5rem 1rem; }
+.hero h1 { font-size: 3.5rem; margin-bottom: 1rem; }
+.hero p { font-size: 1.5rem; font-style: italic; color: var(--accent); }
+section { max-width: 800px; margin: 0 auto; padding: 3rem 1.5rem; }
+.timeline-item { margin-bottom: 2rem; border-left: 2px solid var(--accent); padding-left: 1.5rem; }
+.six-arrows { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; }
+.arrow { padding: 1rem; border: 1px solid #444; border-radius: 8px; }
+.controls { display: flex; gap: 1rem; }
+button { cursor: pointer; padding: 0.5rem 1rem; border: 1px solid var(--text); background: transparent; color: var(--text); border-radius: 4px; }
+</style>
+</head>
+<body>
+<header>
+<div class="logo">MKA</div>
+<div class="controls">
+<button onclick="toggleLang()" id="langBtn">EN</button>
+<button onclick="toggleTheme()" id="themeBtn">Dark Mode</button>
+</div>
+</header>
+<main>
+<div class="hero">
+<h1 id="title">Mustafa Kemal Atatürk</h1>
+<p id="quote">"Yurtta sulh, cihanda sulh."</p>
+</div>
+<section>
+<h2 id="timelineTitle">Zaman Çizelgesi</h2>
+<div id="timeline">
+<div class="timeline-item"><strong>1881</strong> - Selanik'te doğdu.</div>
+<div class="timeline-item"><strong>1923</strong> - Türkiye Cumhuriyeti'nin ilanı.</div>
+<div class="timeline-item"><strong>1938</strong> - İstanbul'da vefat etti.</div>
+</div>
+</section>
+<section>
+<h2 id="principlesTitle">İlkeler ve Miras</h2>
+<div class="six-arrows" id="principles">
+<div class="arrow">Cumhuriyetçilik</div>
+<div class="arrow">Milliyetçilik</div>
+<div class="arrow">Halkçılık</div>
+<div class="arrow">Devletçilik</div>
+<div class="arrow">Laiklik</div>
+<div class="arrow">İnkılapçılık</div>
+</div>
+</section>
+</main>
+<script>
+let lang = "tr";
+let theme = "light";
+const content = {
+tr: {
+quote: "\"Yurtta sulh, cihanda sulh.\"",
+timelineTitle: "Zaman Çizelgesi",
+principlesTitle: "İlkeler ve Miras",
+langBtn: "EN",
+timeline: [
+"<strong>1881</strong> - Selanik'te doğdu.",
+"<strong>1923</strong> - Türkiye Cumhuriyeti'nin ilanı.",
+"<strong>1938</strong> - İstanbul'da vefat etti."
+],
+principles: ["Cumhuriyetçilik", "Milliyetçilik", "Halkçılık", "Devletçilik", "Laiklik", "İnkılapçılık"]
+},
+en: {
+quote: "\"Peace at Home, Peace in the World.\"",
+timelineTitle: "Timeline",
+principlesTitle: "Principles & Legacy",
+langBtn: "TR",
+timeline: [
+"<strong>1881</strong> - Born in Thessaloniki.",
+"<strong>1923</strong> - Proclamation of the Republic of Türkiye.",
+"<strong>1938</strong> - Passed away in Istanbul."
+],
+principles: ["Republicanism", "Nationalism", "Populism", "Statism", "Secularism", "Reformism"]
+}
+};
+function toggleLang() {
+lang = lang === "tr" ? "en" : "tr";
+document.getElementById("quote").innerText = content[lang].quote;
+document.getElementById("timelineTitle").innerText = content[lang].timelineTitle;
+document.getElementById("principlesTitle").innerText = content[lang].principlesTitle;
+document.getElementById("langBtn").innerText = content[lang].langBtn;
+const tDiv = document.getElementById("timeline");
+tDiv.innerHTML = content[lang].timeline.map(i => `<div class="timeline-item">${i}</div>`).join("");
+const pDiv = document.getElementById("principles");
+pDiv.innerHTML = content[lang].principles.map(a => `<div class="arrow">${a}</div>`).join("");
+}
+function toggleTheme() {
+theme = theme === "light" ? "dark" : "light";
+document.body.setAttribute("data-theme", theme);
+document.getElementById("themeBtn").innerText = theme === "light" ? "Dark Mode" : "Light Mode";
+}
+</script>
+</body>
+</html>
